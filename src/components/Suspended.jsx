@@ -28,7 +28,8 @@ export default function SuspendedNotice({ suspension }) {
       <h2 id="suspended-title" style={{ margin: "0 0 6px", fontSize: 18 }}>Your tdc account is suspended</h2>
       <p style={{ margin: "0 0 6px" }}>It's suspended <b data-testid="suspended-until">{untilLine(suspension)}</b>.{suspension.reason ? <> Why: {suspension.reason}.</> : null}</p>
       <p style={{ margin: "0 0 10px" }}>You can send an appeal in the <a href={STORE.app}>tdc app</a>: sign in there to see the details.</p>
-      <button type="button" className="btn btn-line btn-sm" onClick={() => logout()}>Sign out</button>
+      {/* fix/suspension-check: after a refused log-in nobody is signed in: "Close" (it said "Sign out") */}
+      <button type="button" className="btn btn-line btn-sm" onClick={() => logout()}>{suspension.wasSignedIn ? "Sign out" : "Close"}</button>
     </section>
   );
 }

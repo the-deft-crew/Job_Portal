@@ -44,7 +44,9 @@ describe("the suspension message", () => {
     expect(note).toHaveTextContent("misusing discount codes");
     expect(note.querySelector("a")).toHaveAttribute("href", "https://go.gettdc.pk");
     expect(note).toHaveTextContent("appeal");
-    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    // nobody was signed in (the log-in was refused): "Close", not "Sign out" (fix/suspension-check)
+    expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     await waitFor(() => expect(screen.queryByTestId("suspended-note")).toBeNull());
   });
 
@@ -64,5 +66,6 @@ describe("the suspension message", () => {
     expect(note).toHaveTextContent("permanently");
     expect(note).toHaveTextContent("a fake or duplicate account");
     await waitFor(() => expect(screen.queryByRole("button", { name: "Log out" })).toBeNull());
+    expect(screen.getByRole("button", { name: "Sign out" })).toBeTruthy(); // a session was open: "Sign out"
   });
 });
