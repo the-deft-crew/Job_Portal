@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth";
 import { PARTNER_PORTAL, STORE } from "../api";
+import SuspendedNotice from "./Suspended";
 
 function Logo({ onClick }) {
   return (
@@ -98,7 +99,7 @@ function SiteFooter() {
 }
 
 export default function Layout() {
-  const { user, logout } = useAuth();
+  const { user, logout, suspension } = useAuth();
   const nav = useNavigate();
   const location = useLocation();
 
@@ -107,6 +108,8 @@ export default function Layout() {
       <a className="skip" href="#main">Skip to content</a>
       <SiteHeader key={location.pathname} user={user} onLogout={async () => { await logout(); nav("/"); }} />
       <main id="main" className="wrap main" tabIndex={-1}>
+        {/* feat/account-suspension: the log-in page shows it itself */}
+        {location.pathname !== "/login" && <SuspendedNotice suspension={suspension} />}
         <Outlet />
       </main>
       <SiteFooter />

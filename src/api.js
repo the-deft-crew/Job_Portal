@@ -9,8 +9,13 @@ export class ApiError extends Error {
   }
 }
 
+// feat/account-suspension: a suspended (or older banned) account's answer, for the notice (src/auth.jsx listens)
+export const SUSPENDED_EVENT = "tdc:suspended";
+export const isSuspendedCode = (code) => code === "ACCOUNT_SUSPENDED" || code === "ACCOUNT_BANNED";
+
 export async function api(path, { method = "GET", body, form, signal } = {}) {
-  const headers = { accept: "application/json", "x-tdc-jobs": "1" };
+  // x-tdc-suspension: the server adds until (Karachi time), permanent and the reason in plain words
+  const headers = { accept: "application/json", "x-tdc-jobs": "1", "x-tdc-suspension": "1" };
   let payload;
   if (form) payload = form;
   else if (body !== undefined) { headers["content-type"] = "application/json"; payload = JSON.stringify(body); }
@@ -23,6 +28,7 @@ export async function api(path, { method = "GET", body, form, signal } = {}) {
   }
   let data = null;
   try { data = await res.json(); } catch { data = null; }
+  if (!res.ok && isSuspendedCode(data?.code) && typeof window !== "undefined") window.dispatchEvent(new CustomEvent(SUSPENDED_EVENT, { detail: data }));
   if (!res.ok) throw new ApiError(data?.message || `something went wrong (${res.status})`, { status: res.status, code: data?.code, data });
   return data;
 }

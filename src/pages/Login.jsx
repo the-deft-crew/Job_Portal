@@ -3,6 +3,8 @@ import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { PARTNER_PORTAL } from "../api";
 import { useAuth } from "../auth";
 import { ErrorNote } from "../components/Status";
+import SuspendedNotice from "../components/Suspended";
+import { isSuspendedCode } from "../api";
 import useTitle from "../lib/useTitle";
 
 // only paths on this site after logging in (never an outside address)
@@ -10,7 +12,7 @@ export const safeNext = (n) => (typeof n === "string" && /^\/(?!\/)[^\s]*$/.test
 
 export default function Login() {
   useTitle("log in");
-  const { user, login } = useAuth();
+  const { user, login, suspension } = useAuth();
   const [params] = useSearchParams();
   const next = safeNext(params.get("next"));
   const nav = useNavigate();
@@ -45,7 +47,9 @@ export default function Login() {
               <button type="button" className="linkish" aria-controls="login-password" onClick={() => setShowPassword(!showPassword)}>{showPassword ? "Hide" : "Show"}</button>
             </div>
           </div>
-          {error?.code === "PARTNER_ACCOUNT" ? (
+          {isSuspendedCode(error?.code) || (suspension && !error) ? (
+            <SuspendedNotice suspension={suspension} />
+          ) : error?.code === "PARTNER_ACCOUNT" ? (
             <p className="note note-error" role="alert">Please use the partner portal: <a href={error.data?.url || PARTNER_PORTAL}>{(error.data?.url || PARTNER_PORTAL).replace(/^https:\/\//, "")}</a></p>
           ) : error?.code === "VERIFY_IN_APP" ? (
             <p className="note note-error" role="alert">confirm your email in the tdc app first, then log in here.</p>
