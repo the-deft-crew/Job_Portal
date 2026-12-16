@@ -10,7 +10,8 @@
 export const config = { matcher: ["/api/:path*"] };
 
 const DEFAULT_ORIGIN = "https://the-deft-crew-production.up.railway.app";
-const PASS = ["content-type", "accept", "accept-language", "user-agent", "origin", "x-tdc-jobs"];
+// x-tdc-suspension (feat/account-suspension): this site shows a suspended account's until / reason
+const PASS = ["content-type", "accept", "accept-language", "user-agent", "origin", "x-tdc-jobs", "x-tdc-suspension"];
 const IP = /^(?:\d{1,3}(?:\.\d{1,3}){3}|[0-9a-f:]{2,39}(?::\d{1,3}(?:\.\d{1,3}){3})?)$/i;
 
 /** only the tdc_jobs cookie, never anything else the browser holds for this site */
