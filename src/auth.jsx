@@ -1,7 +1,7 @@
 // Who is signed in: asked once (GET /jobs-web/me); the cookie itself is httpOnly, the page never sees it.
 // feat/account-suspension: a suspended account is signed out by the server (its cookie cleared); the answer's until /
 // reason is kept here for the notice (components/Suspended.jsx) until the visitor closes it ("sign out").
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { SUSPENDED_EVENT, jobsApi } from "./api";
 
 const AuthContext = createContext({ user: null, ready: false, suspension: null });
@@ -18,8 +18,11 @@ export function AuthProvider({ children, initialUser }) {
   const [user, setUser] = useState(initialUser ?? null);
   const [ready, setReady] = useState(initialUser !== undefined);
   const [suspension, setSuspension] = useState(null);
+  const userRef = useRef(user);
+  userRef.current = user;
   useEffect(() => {
-    const on = (e) => { setSuspension(suspensionOf(e.detail)); setUser(null); };
+    // wasSignedIn: the notice's button signs out a session that was open, or just closes after a refused log-in
+    const on = (e) => { setSuspension({ ...suspensionOf(e.detail), wasSignedIn: !!userRef.current }); setUser(null); };
     window.addEventListener(SUSPENDED_EVENT, on);
     return () => window.removeEventListener(SUSPENDED_EVENT, on);
   }, []);
