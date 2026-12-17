@@ -68,7 +68,7 @@ function ScholarshipCard({ program }) {
         </details>
       )}
       <footer>
-        {url ? <a className="btn btn-dark btn-sm" href={url} target="_blank" rel="noopener noreferrer nofollow">Visit programme website <span aria-hidden="true">&nearr;</span></a>
+        {url ? <a className="btn btn-dark btn-sm" href={url} target="_blank" rel="noopener noreferrer nofollow">Visit programme website <span aria-hidden="true">↗</span></a>
           : <small className="muted">Programme website unavailable</small>}
       </footer>
     </article>

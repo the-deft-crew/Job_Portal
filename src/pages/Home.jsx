@@ -86,10 +86,10 @@ export default function Home() {
       </section>
 
       <nav className="hub-links" aria-label="Explore student opportunities">
-        <Link to="/jobs"><strong>Jobs and internships <span aria-hidden="true">&nearr;</span></strong><span>Find your next role</span></Link>
-        <Link to="/scholarships"><strong>Scholarships <span aria-hidden="true">&nearr;</span></strong><span>Explore study and funding options</span></Link>
-        <Link to="/events"><strong>Events <span aria-hidden="true">&nearr;</span></strong><span>See upcoming public events</span></Link>
-        <Link to="/brands"><strong>Brands <span aria-hidden="true">&nearr;</span></strong><span>Discover tdc partners</span></Link>
+        <Link to="/jobs"><strong>Jobs and internships <span aria-hidden="true">↗</span></strong><span>Find your next role</span></Link>
+        <Link to="/scholarships"><strong>Scholarships <span aria-hidden="true">↗</span></strong><span>Explore study and funding options</span></Link>
+        <Link to="/events"><strong>Events <span aria-hidden="true">↗</span></strong><span>See upcoming public events</span></Link>
+        <Link to="/brands"><strong>Brands <span aria-hidden="true">↗</span></strong><span>Discover tdc partners</span></Link>
       </nav>
 
       <section className="home-latest" aria-labelledby="latest">
@@ -136,7 +136,7 @@ export default function Home() {
             <h2>Hiring early-career talent?</h2>
             <p>Post jobs and internships and manage applications in the employer portal.</p>
           </div>
-          <a className="btn btn-line btn-sm" href={PARTNER_PORTAL}>Post a job <span aria-hidden="true">&nearr;</span></a>
+          <a className="btn btn-line btn-sm" href={PARTNER_PORTAL}>Post a job <span aria-hidden="true">↗</span></a>
         </section>
       </div>
     </div>
