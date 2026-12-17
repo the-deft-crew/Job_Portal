@@ -43,7 +43,7 @@ function SiteHeader({ user, onLogout }) {
             {user && <NavLink to="/applications" onClick={close}>My applications</NavLink>}
           </div>
           <div className="top-actions">
-            <a className="btn btn-line btn-sm" href={PARTNER_PORTAL}>For employers <span aria-hidden="true">&nearr;</span></a>
+            <a className="btn btn-line btn-sm" href={PARTNER_PORTAL}>For employers <span aria-hidden="true">↗</span></a>
             {user ? (
               <button type="button" className="btn btn-dark btn-sm" onClick={() => { close(); onLogout(); }}>Log out</button>
             ) : (
@@ -80,7 +80,7 @@ function SiteFooter() {
             <h2>For students</h2>
             <Link to="/about">Application guide</Link>
             <Link to="/signup">Create a student account</Link>
-            <a href={STORE.app}>Download the tdc app <span aria-hidden="true">&nearr;</span></a>
+            <a href={STORE.app}>Download the tdc app <span aria-hidden="true">↗</span></a>
           </nav>
           <nav className="foot-links" aria-label="Employer resources">
             <h2>For employers</h2>
@@ -90,7 +90,7 @@ function SiteFooter() {
         <div className="foot-base">
           <span>&copy; {new Date().getFullYear()} tdc.</span>
           <div className="foot-base-links">
-            <a href="https://gettdc.pk">Visit gettdc.pk <span aria-hidden="true">&nearr;</span></a>
+            <a href="https://gettdc.pk">Visit gettdc.pk <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
