@@ -8,7 +8,9 @@ import { ErrorNote, Loading } from "../components/Status";
 import { CATEGORIES, POSTED } from "../lib/format";
 import useTitle from "../lib/useTitle";
 
-const KEYS = ["q", "city", "kind", "category", "remote", "paid", "posted"];
+const KEYS = ["q", "city", "kind", "category", "remote", "paid", "posted", "apply"];
+// the two tabs (feat/jobs-near-me): all jobs | easy apply (applied to on tdc with the tdc resume); apply=easy in the URL
+const TABS = [["", "all jobs", "all"], ["easy", "easy apply", "easyApply"]];
 
 export default function Jobs() {
   const [params, setParams] = useSearchParams();
@@ -16,6 +18,7 @@ export default function Jobs() {
   useTitle(filters.kind === "internship" ? "internships" : "jobs");
   const [facets, setFacets] = useState(null);
   const [state, setState] = useState({ jobs: null, total: 0, page: 1, totalPages: 1, error: null, more: false });
+  const [counts, setCounts] = useState(null); // { all, easyApply } for the same filters
   const [q, setQ] = useState(filters.q);
   useEffect(() => setQ(filters.q), [filters.q]);
   useEffect(() => { jobsApi.facets().then(setFacets).catch(() => {}); }, []);
@@ -23,8 +26,11 @@ export default function Jobs() {
     const ctl = new AbortController();
     const query = Object.fromEntries(Object.entries(filters).filter(([, v]) => v));
     setState((s) => ({ ...s, jobs: null, error: null }));
-    jobsApi.list({ ...query, limit: 20 }, ctl.signal)
-      .then((r) => setState({ jobs: r.jobs, total: r.total, page: r.page, totalPages: r.totalPages, error: null, more: false }))
+    jobsApi.list({ ...query, limit: 20, counts: 1 }, ctl.signal)
+      .then((r) => {
+        setState({ jobs: r.jobs, total: r.total, page: r.page, totalPages: r.totalPages, error: null, more: false });
+        setCounts(r.counts && Number.isFinite(r.counts.all) && Number.isFinite(r.counts.easyApply) ? r.counts : null);
+      })
       .catch((e) => e?.name !== "AbortError" && setState((s) => ({ ...s, jobs: [], error: e })));
     return () => ctl.abort();
   }, [filters]);
@@ -51,6 +57,16 @@ export default function Jobs() {
         <h1 className="page-title">{filters.kind === "internship" ? "internships" : filters.kind === "job" ? "jobs" : "jobs and internships"}</h1>
         <p>Search by role, city, or work arrangement.</p>
       </header>
+      <div className="tabs" role="tablist" aria-label="which jobs">
+        {TABS.map(([value, label, key]) => {
+          const on = (filters.apply === "easy" ? "easy" : "") === value;
+          return (
+            <button key={label} type="button" role="tab" aria-selected={on} className={on ? "tab on" : "tab"} onClick={() => !on && set("apply", value)}>
+              {label}{counts ? ` (${counts[key]})` : ""}
+            </button>
+          );
+        })}
+      </div>
       <form className="filters" onSubmit={(e) => { e.preventDefault(); set("q", q.trim()); }} aria-label="filters">
         <div className="f-search">
           <label className="sr" htmlFor="fq">search</label>
@@ -59,7 +75,7 @@ export default function Jobs() {
         </div>
         <label>city
           <select value={filters.city} onChange={(e) => set("city", e.target.value)}>
-            <option value="">any</option>
+            <option value="">all cities</option>
             {(facets?.cities || []).map((c) => <option key={c.value} value={c.value}>{c.label} ({c.count})</option>)}
           </select>
         </label>

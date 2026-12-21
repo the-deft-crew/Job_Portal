@@ -493,3 +493,8 @@ legend { font-weight: 700; margin-bottom: 8px; }
   .account-intro { padding-block: 18px; gap: 8px; }
   .account-intro h2 { max-width: none; font-size: 24px; }
 }
+
+/* feat/jobs-near-me: all jobs | easy apply */
+.tabs { display: flex; gap: 6px; padding: 4px; margin: 0 0 14px; background: var(--yellow-soft); border-radius: 14px; max-width: 420px; }
+.tab { flex: 1; min-height: 42px; border: 0; border-radius: 11px; background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.tab.on { background: var(--ink); color: #fff; }
