@@ -157,6 +157,31 @@ describe("the list", () => {
     expect(Object.fromEntries(p)).toMatchObject({ city: "lahore", kind: "internship", paid: "1", remote: "1", posted: "7", category: "Design" });
     expect(screen.getByText("1 role")).toBeInTheDocument();
   });
+
+  test("tabs: all jobs | easy apply with counts; easy apply sends apply=easy (feat/jobs-near-me)", async () => {
+    const calls = mockFetch({ "GET /jobs-web/jobs": [200, { jobs: [job()], total: 1, page: 1, totalPages: 1, counts: { all: 12, easyApply: 5 } }], "GET /jobs-web/facets": [200, { cities: [{ value: "lahore", label: "Lahore", count: 2 }] }] });
+    renderAt("/jobs?city=lahore", <Route path="/jobs" element={<Jobs />} />, { user: null });
+    const all = await screen.findByRole("tab", { name: "all jobs (12)" });
+    const easy = screen.getByRole("tab", { name: "easy apply (5)" });
+    expect(all).toHaveAttribute("aria-selected", "true");
+    expect(easy).toHaveAttribute("aria-selected", "false");
+    const first = new URLSearchParams(calls.find((c) => c.path === "/api/jobs-web/jobs").search);
+    expect(first.get("counts")).toBe("1");
+    expect(first.get("apply")).toBeNull();
+    expect(screen.getByRole("option", { name: "all cities" })).toBeInTheDocument();
+    fireEvent.click(easy);
+    await waitFor(() => expect(calls.filter((c) => c.path === "/api/jobs-web/jobs").length).toBe(2));
+    const second = new URLSearchParams(calls.filter((c) => c.path === "/api/jobs-web/jobs")[1].search);
+    expect(Object.fromEntries(second)).toMatchObject({ apply: "easy", city: "lahore", counts: "1" });
+    expect(await screen.findByRole("tab", { name: "easy apply (5)" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("tabs: an older server without counts → plain tab names", async () => {
+    mockFetch({ "GET /jobs-web/jobs": [200, { jobs: [job()], total: 1, page: 1, totalPages: 1 }], "GET /jobs-web/facets": [200, { cities: [] }] });
+    renderAt("/jobs", <Route path="/jobs" element={<Jobs />} />, { user: null });
+    expect(await screen.findByRole("tab", { name: "all jobs" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "easy apply" })).toBeInTheDocument();
+  });
 });
 
 describe("apply", () => {
