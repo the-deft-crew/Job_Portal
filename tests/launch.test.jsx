@@ -20,7 +20,7 @@ const job = { id: JOB_ID, title: "Data Analyst", status: "open", type: "Full-tim
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("robots.txt", () => {
-  const robots = read("public/robots.txt");
+  const robots = read("public/robots.txt").replace(/\r/g, "");
   test("allows the site, points at the sitemap", () => {
     expect(robots).toMatch(/^User-agent: \*$/m);
     expect(robots).toMatch(/^Allow: \/$/m);
@@ -183,7 +183,7 @@ describe("/health", () => {
     if (u in files) return { ok: true, status: 200, text: async () => files[u] };
     return { ok: false, status: 404, text: async () => "", json: async () => ({}) };
   }));
-  const good = { "/robots.txt": read("public/robots.txt"), "/sitemap.xml": sitemapXml(null) };
+  const good = { "/robots.txt": read("public/robots.txt").replace(/\r/g, ""), "/sitemap.xml": sitemapXml(null) };
   test("all ready: every line ok", async () => {
     stub({ ok: true, siteOn: true, viaProxy: true }, good);
     renderAt("/health", <Route path="*" element={<App />} />, {});
