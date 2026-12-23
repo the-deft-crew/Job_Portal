@@ -3,7 +3,7 @@ import { PARTNER_PORTAL } from "../api";
 import useTitle from "../lib/useTitle";
 
 export default function About() {
-  useTitle("about tdc jobs");
+  useTitle("about tdc jobs", { description: "What tdc jobs is: jobs and internships for students in Pakistan, the same ones as the tdc app, with easy apply." });
 
   return (
     <div className="jobs-about">

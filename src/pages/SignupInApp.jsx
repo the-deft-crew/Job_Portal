@@ -8,7 +8,7 @@ import { platformOf } from "../lib/device";
 import useTitle from "../lib/useTitle";
 
 export default function SignupInApp({ platform = platformOf() }) {
-  useTitle("sign up in the tdc app");
+  useTitle("sign up in the tdc app", { description: "Create your tdc account in the app (Android and iPhone), then log in here to apply." });
   return (
     <div className="account-layout">
       <aside className="account-intro">

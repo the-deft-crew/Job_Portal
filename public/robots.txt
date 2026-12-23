@@ -1,0 +1,11 @@
+# jobs.gettdc.pk (fix/jobs-site-launch)
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /applications
+Disallow: /health
+Disallow: /jobs/*/apply
+
+Sitemap: https://jobs.gettdc.pk/sitemap.xml

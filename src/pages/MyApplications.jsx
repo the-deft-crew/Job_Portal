@@ -7,7 +7,7 @@ import { dateText, STATUS_TONE } from "../lib/format";
 import useTitle from "../lib/useTitle";
 
 export default function MyApplications() {
-  useTitle("my applications");
+  useTitle("my applications", { noindex: true });
   const [apps, setApps] = useState(null);
   const [error, setError] = useState(null);
   useEffect(() => { jobsApi.myApplications().then((r) => setApps(r.applications)).catch((e) => { setError(e); setApps([]); }); }, []);

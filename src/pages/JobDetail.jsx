@@ -8,6 +8,7 @@ import { ErrorNote, Loading } from "../components/Status";
 import { ago, dateText } from "../lib/format";
 import { jobPostingJsonLd } from "../lib/jsonld";
 import useTitle from "../lib/useTitle";
+import { jobDescription } from "../lib/seo";
 
 const REASONS = [["scam", "it's a scam"], ["asks_for_money", "they ask for money"], ["fake", "the company or job is fake"], ["wrong_details", "wrong details"], ["offensive", "offensive"], ["other", "something else"]];
 
@@ -46,7 +47,7 @@ export default function JobDetail() {
   const { user } = useAuth();
   const [job, setJob] = useState(undefined);
   const [error, setError] = useState(null);
-  useTitle(job ? `${job.title} at ${job.company?.name || "a company"}` : "job");
+  useTitle(job ? `${job.title} at ${job.company?.name || "a company"}` : "job", { description: job ? jobDescription(job) : undefined, image: job?.company?.logo || undefined, type: job ? "article" : "website", noindex: job === null });
   useEffect(() => {
     let live = true;
     setJob(undefined);
