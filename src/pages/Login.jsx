@@ -11,7 +11,7 @@ import useTitle from "../lib/useTitle";
 export const safeNext = (n) => (typeof n === "string" && /^\/(?!\/)[^\s]*$/.test(n) ? n : "/jobs");
 
 export default function Login() {
-  useTitle("log in");
+  useTitle("log in", { noindex: true });
   const { user, login, suspension } = useAuth();
   const [params] = useSearchParams();
   const next = safeNext(params.get("next"));

@@ -76,7 +76,7 @@ function ScholarshipCard({ program }) {
 }
 
 export default function Scholarships() {
-  useTitle("scholarships and study abroad");
+  useTitle("scholarships and study abroad", { description: "Scholarships and study-abroad options for students in Pakistan, from the tdc app." });
   const [state, setState] = useState({ programs: null, error: null });
   const [attempt, setAttempt] = useState(0);
   const [filters, setFilters] = useState({ q: "", degree: "", destination: "" });

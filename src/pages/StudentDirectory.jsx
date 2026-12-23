@@ -26,7 +26,7 @@ function cityNames(item) {
 export default function StudentDirectory({ kind }) {
   const { label, endpoint, intro } = directory[kind];
   const events = kind === "events";
-  useTitle(label);
+  useTitle(label, { description: intro });
   const [page, setPage] = useState(1);
   const [state, setState] = useState({ items: [], pages: 1, loading: true, error: false });
   const [city, setCity] = useState("");

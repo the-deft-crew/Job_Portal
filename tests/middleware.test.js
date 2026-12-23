@@ -4,7 +4,7 @@ import middleware, { config, forwardHeaders, jobsCookie, upstreamUrl } from "../
 const req = (url, headers = {}, init = {}) => new Request(url, { headers, ...init });
 
 describe("the /api forwarder (Vercel middleware)", () => {
-  test("only /api goes through it", () => expect(config.matcher).toEqual(["/api/:path*"]));
+  test("/api, plus (fix/jobs-site-launch) the sitemap and the job / company pages", () => expect(config.matcher).toEqual(["/api/:path*", "/sitemap.xml", "/jobs/:id", "/companies/:slug"]));
   test("the secret and the visitor's address, only with a secret set and a real address", () => {
     const r = req("https://jobs.gettdc.pk/api/jobs-web/me", { "x-real-ip": "203.0.113.9", cookie: "a=1; tdc_jobs=tok; b=2", origin: "https://jobs.gettdc.pk", "x-tdc-jobs": "1", authorization: "Bearer x", "x-tdc-jobs-proxy": "spoofed" });
     const h = forwardHeaders(r, { JOBS_PROXY_SECRET: "s".repeat(32) });

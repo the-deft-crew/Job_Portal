@@ -6,7 +6,7 @@ import { ErrorNote } from "../components/Status";
 import useTitle from "../lib/useTitle";
 
 export default function ForgotPassword() {
-  useTitle("forgot password");
+  useTitle("forgot password", { noindex: true });
   const [step, setStep] = useState("email");
   const [email, setEmail] = useState("");
   const [userId, setUserId] = useState("");

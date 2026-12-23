@@ -25,7 +25,7 @@ export default function Apply() {
   const [step, setStep] = useState("form");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
-  useTitle(job ? `apply: ${job.title}` : "apply");
+  useTitle(job ? `apply: ${job.title}` : "apply", { noindex: true });
 
   useEffect(() => {
     Promise.all([jobsApi.one(id), jobsApi.resumes(), jobsApi.config().catch(() => ({ maxUploadMb: 10 }))])

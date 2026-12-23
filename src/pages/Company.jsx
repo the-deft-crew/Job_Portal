@@ -8,7 +8,7 @@ import useTitle from "../lib/useTitle";
 export default function Company() {
   const { slug } = useParams();
   const [data, setData] = useState(undefined);
-  useTitle(data?.company?.name || "company");
+  useTitle(data?.company?.name || "company", { description: data?.company ? `Open jobs and internships at ${data.company.name} on tdc.` : undefined, image: data?.company?.logo || undefined });
   useEffect(() => {
     let live = true;
     setData(undefined);

@@ -6,6 +6,7 @@ import About from "./pages/About";
 import Apply from "./pages/Apply";
 import Company from "./pages/Company";
 import ForgotPassword from "./pages/ForgotPassword";
+import Health from "./pages/Health";
 import Home from "./pages/Home";
 import JobDetail from "./pages/JobDetail";
 import Jobs from "./pages/Jobs";
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="jobs/:id" element={<JobDetail />} />
         <Route path="jobs/:id/apply" element={<SignedIn><Apply /></SignedIn>} />
         <Route path="companies/:slug" element={<Company />} />
+        <Route path="health" element={<Health />} />
         <Route path="login" element={<Login />} />
         <Route path="forgot-password" element={<ForgotPassword />} />
         <Route path="signup" element={<SignupInApp />} />

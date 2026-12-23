@@ -15,7 +15,7 @@ const TABS = [["", "all jobs", "all"], ["easy", "easy apply", "easyApply"]];
 export default function Jobs() {
   const [params, setParams] = useSearchParams();
   const filters = useMemo(() => Object.fromEntries(KEYS.map((k) => [k, params.get(k) || ""])), [params]);
-  useTitle(filters.kind === "internship" ? "internships" : "jobs");
+  useTitle(filters.kind === "internship" ? "internships" : "jobs", { description: filters.kind === "internship" ? "Paid and unpaid internships for students across Pakistan: Karachi, Lahore, Islamabad and remote." : "Jobs for students and fresh graduates across Pakistan: full-time, part-time and remote, with easy apply." });
   const [facets, setFacets] = useState(null);
   const [state, setState] = useState({ jobs: null, total: 0, page: 1, totalPages: 1, error: null, more: false });
   const [counts, setCounts] = useState(null); // { all, easyApply } for the same filters

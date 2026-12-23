@@ -47,6 +47,7 @@ export const jobsApi = {
   company: (slug) => api(`/jobs-web/companies/${encodeURIComponent(slug)}`),
   facets: () => api("/jobs-web/facets"),
   config: () => api("/jobs-web/config"),
+  health: () => api("/jobs-web/health"), // fix/jobs-site-launch: works while jobsSiteV1 is off
   report: (id, reason, note) => api(`/jobs-web/jobs/${encodeURIComponent(id)}/report`, { method: "POST", body: { reason, note } }),
   login: (email, password) => api("/jobs-web/login", { method: "POST", body: { email, password } }),
   logout: () => api("/jobs-web/logout", { method: "POST", body: {} }),
